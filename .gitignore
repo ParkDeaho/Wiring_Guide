@@ -1,0 +1,5 @@
+Guide/tools/__pycache__/
+Guide/tools/build/
+Guide/tools/dist/
+*.pyc
+

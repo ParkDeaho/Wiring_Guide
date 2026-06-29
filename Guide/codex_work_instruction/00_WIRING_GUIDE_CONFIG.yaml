@@ -1,0 +1,104 @@
+project:
+  name: 오토샘플러
+  version: V100
+
+document:
+  title: 배선 방법 안내서
+  type: wiring_guide
+  language: ko
+  version: V004
+  version_format: "_Vxxx"
+  version_history_file: ./04_VERSION_HISTORY.md
+
+paths:
+  input_dir: ../input
+  output_dir: ../output
+
+input:
+  # 실제 파일명에 맞게 수정한다.
+  schematic_pdf: ../input/오토샘플러 회로도.pdf
+  # 연동 장비 매뉴얼, 센서 데이터시트, 부하 사양서 등을 함께 넣을 수 있다.
+  # Codex가 참고해야 하는 PDF만 이 목록에 명시한다.
+  equipment_manuals:
+    - ../input/iCS-RS Series User Manual.pdf
+    - ../input/LINEAR MOTION SOLUTION PROVIDER.pdf
+    - ../input/Motion_Studio_Stepper_Software_Quick_Start.pdf
+  kicad_project: ../../../EcAutoSampler_V100.kicad_pro
+  kicad_pcb: ../../../EcAutoSampler_V100.kicad_pcb
+  drc_report: ../../../DRC.rpt
+  erc_report: ../../../ERC.rpt
+
+output:
+  # 최종 파일명은 input.schematic_pdf의 파일명과 document.version 값을 기준으로 만든다.
+  # 예: ../input/오토샘플러 회로도.pdf -> WiringGuide_오토샘플러_회로도_V004.pptx
+  naming_source: schematic_pdf
+  naming_rule: "WiringGuide_{schematic_name}_{version}"
+  final_pptx: ../output/WiringGuide_오토샘플러_회로도_V004.pptx
+  report_md: ../output/WiringGuide_오토샘플러_회로도_Report_V004.md
+  preview_dir: ../output/preview_오토샘플러_회로도_V004
+
+versioning:
+  enabled: true
+  current_version: V004
+  filename_suffix_required: true
+  filename_suffix_pattern: "_V[0-9][0-9][0-9]"
+  bump_policy:
+    patch: "문구 수정, 오탈자 수정, 슬라이드 배치 수정"
+    minor: "배선 규칙 추가, 회로 블록 추가, 체크리스트 항목 추가"
+    major: "문서 구조 변경, 출력 형식 변경, 적용 프로젝트 변경"
+  history_required: true
+  history_fields:
+    - version
+    - date
+    - author
+    - change_type
+    - summary
+
+slide_plan:
+  - title: 표지
+    required: true
+  - title: 전체 배선 흐름
+    required: true
+  - title: PCB 배선 공통 규칙
+    required: true
+  - title: 전원부 배선 방법
+    required: true
+  - title: MCU 및 기준 신호 배선
+    required: true
+  - title: UART / RS232 / RS485 배선
+    required: true
+  - title: Digital Input 배선
+    required: true
+  - title: Digital Output 배선
+    required: true
+  - title: Analog / 센서 입력 배선
+    required: true
+  - title: Temperature / Weight 배선
+    required: true
+  - title: 배선 완료 체크리스트
+    required: true
+
+source_blocks:
+  - Power
+  - MCU
+  - UART_RS232_RS485
+  - Digital_Input
+  - Digital_Output
+  - Analog_Input
+  - Temperature
+  - Weight
+
+style:
+  output_format: pptx
+  page_ratio: "16:9"
+  theme: clean_technical
+  include_schematic_images: true
+  include_checklist: true
+  include_open_items: true
+
+open_items:
+  - 각 부하의 실제 소비전류
+  - 케이블 굵기 또는 AWG 기준
+  - 커넥터 정격 전류
+  - 최종 하네스 색상표
+  - 제조/검사 현장용 계측 기준
